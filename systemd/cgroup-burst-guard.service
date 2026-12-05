@@ -1,0 +1,14 @@
+[Unit]
+Description=Linux cgroup v2 Elastic Memory Burst Guard
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cgroup-burst-guard --cgroup-glob 'lxc.payload.sandbox-*' --restart-cmd 'incus restart --force {name}' --host-min-avail-gb 12
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

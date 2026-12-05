@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cgroup-burst-guard"
+version = "0.1.0"
+description = "Linux cgroup v2 elastic memory burst guard and two-stage OOM safety net for multi-tenant AI coding sandboxes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Aeolus Wu", url = "https://www.aeoluswu.info" },
+]
+keywords = ["cgroup-v2", "linux", "incus", "lxc", "sandbox", "oom", "containers"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.aeoluswu.info"
+Portfolio = "https://www.aeoluswu.info/work/"
+
+[project.scripts]
+cgroup-burst-guard = "cgroup_burst_guard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cgroup_burst_guard*"]
